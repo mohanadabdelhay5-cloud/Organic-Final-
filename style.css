@@ -259,15 +259,13 @@ p.cs .blank.on{background:var(--oks)}
 select,option{color:#0f1b2d;background:#fff}
 
 /* verse card */
-.vs-card{position:relative;margin:4px 0 14px;border-radius:22px;background:#fffdf8;border:1px solid #ecdcb6;box-shadow:var(--sh);overflow:hidden}
-.vs-card::before{content:"";position:absolute;inset:6px;border:1px solid #f1e4c4;border-radius:17px;pointer-events:none}
-.vs-pat{position:absolute;inset:0;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23e9d9b0' stroke-width='.8'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000);mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
-.vs-in{position:relative;padding:16px 14px 14px;text-align:center}
-.vs-top{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--gold)}
-.vs-top .vln{flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,transparent,#d9bd7c)}
-.vs-top .vln:last-child{background:linear-gradient(270deg,transparent,#d9bd7c)}
-.vs-top .orn{width:15px;height:15px}
-.vs-top .sal{font-family:"Amiri Quran","Amiri",serif;font-size:1rem;color:#9a6f22;white-space:nowrap}
-.vs-q{font-family:"Amiri Quran","Amiri",serif;font-size:1.75rem;line-height:2.2;color:var(--navy);margin:4px 0 0}
-.vs-q .br{color:var(--gold);font-size:1.35rem;margin:0 6px}
-.vs-ref{font-size:.7rem;color:#a08a5c;letter-spacing:.02em;margin-top:-4px}
+.vs-card{margin:4px 0 14px;border-radius:20px;background:linear-gradient(135deg,#1f5aa6,#173f78);box-shadow:var(--sh)}
+.vs-pat{display:none}
+.vs-in{padding:14px 16px 16px;text-align:center;color:#fff}
+.vs-top{display:flex;align-items:center;justify-content:center;gap:10px}
+.vs-top .vln{flex:1;max-width:56px;height:1px;background:#ffffff40}
+.vs-top .orn{display:none}
+.vs-top .sal{font-family:"Amiri Quran","Amiri",serif;font-size:1rem;color:#dbe6f7;white-space:nowrap;line-height:1.8}
+.vs-q{font-family:"Amiri Quran","Amiri",serif;font-size:1.7rem;line-height:1.9;color:#fff;margin:6px 0 10px;padding:0}
+.vs-q .br{color:#bcd2f2;font-size:1.3rem;margin:0 6px}
+.vs-ref{font-size:.72rem;color:#c9dbf5;line-height:1.4}
