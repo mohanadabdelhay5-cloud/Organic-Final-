@@ -28,6 +28,31 @@ function convSolve(){const c=CONV[OPEN],S=CS;const k=S.k;
  return h}
 function startConv(i){OPEN=i;CS={k:0,miss:0,fb:null,o:null};setOpts()}
 function setOpts(){const c=CONV[OPEN];if(CS.k<c.st.length){const s=c.st[CS.k];CS.o=shuffle([s[0],...s[4]])}}
+
+/* ---------- organized map (focus view) ---------- */
+const MN={co2:["CO₂ + H₂O","احتراق"],alkane:["Alkane","ألكان"],acetylide:["Acetylide","أسيتيليد"],alkene:["Alkene","ألكين"],alkyne:["Alkyne","ألكاين"],
+ rx:["Alkyl halide","هاليد ألكيل"],halohydrin:["Halohydrin","هالوهيدرين"],diol:["1,2-Diol","جلايكول"],gem:["Geminal dihalide","X₂ على نفس الكربون"],vic:["Vicinal dihalide","X₂ على كربونين متجاورين"],vinylx:["Vinyl halide","ألكين فيه هالوجين"],
+ alcohol:["Alcohol","كحول"],alkoxide:["Alkoxide","ألكوكسيد"],aldehyde:["Aldehyde","ألدهيد"],ketone:["Ketone","كيتون"],ether:["Ether","إيثر"],acid:["Carboxylic acid","حمض كربوكسيلي"],ester:["Ester","إستر"]};
+const FAM=[["الهيدروكربونات",["alkane","alkene","alkyne","acetylide"]],["الهاليدات ونواتج الإضافة",["rx","vic","gem","vinylx","halohydrin","diol"]],["الكحولات والإيثرات",["alcohol","alkoxide","ether"]],["الكربونيل والأحماض",["aldehyde","ketone","acid","ester"]]];
+let MSEL="alkene";
+function groups(dirOut){const m=new Map();ED.forEach(e=>{const me=dirOut?e[0]:e[1],o=dirOut?e[1]:e[0];if(me!=MSEL)return;if(!m.has(o))m.set(o,[]);m.get(o).push(e)});return [...m.entries()]}
+function nodeSVG(x,y,k,w,on){const c=NODES[k].c;return `<g data-mn="${k}" style="cursor:pointer"><rect x="${x-w/2}" y="${y-19}" width="${w}" height="38" rx="11" fill="${on?c:"#fff"}" stroke="${c}" stroke-width="${on?0:1.6}"/><text x="${x}" y="${y-2}" text-anchor="middle" font-family="Inter" font-size="${MN[k][0].length>12?9.2:10.5}" font-weight="700" fill="${on?"#fff":"#0f1b2d"}">${MN[k][0]}</text><text x="${x}" y="${y+11}" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="8.4" fill="${on?"#ffffffe0":"#5d6b82"}">${MN[k][1].length>16?MN[k][1].slice(0,15)+"…":MN[k][1]}</text></g>`}
+function mapView2(){const ins=groups(false),outs=groups(true);const rows=Math.max(ins.length,outs.length,1);const H=Math.max(rows*46+30,110);const cy=H/2;const sel=MSEL,col=NODES[sel].c;
+ let n=0,body="",badges="";const legend=[];
+ const yAt=(i,cnt)=>cnt==1?cy:cy-(cnt-1)*23+i*46;
+ const yIn=ins.map((_,i)=>yAt(i,ins.length)),yOut=outs.map((_,i)=>yAt(i,outs.length));
+ const badge=(x,y,c,t)=>`<circle cx="${x}" cy="${y}" r="8.5" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${x}" y="${y+3.4}" text-anchor="middle" font-family="Inter" font-size="9.5" font-weight="700" fill="#fff">${t}</text>`;
+ if(ins.length){const bx=114;body+=`<path d="M${bx},${Math.min(cy,...yIn)} V${Math.max(cy,...yIn)}" stroke="#0b1f3a" stroke-width="2" fill="none"/><path d="M${bx},${cy} H${134}" stroke="#0b1f3a" stroke-width="2" marker-end="url(#mi)"/>`;
+  ins.forEach(([o,es],i)=>{const y=yIn[i];n++;body+=`<path d="M92,${y} H${bx}" stroke="#0b1f3a" stroke-width="2"/>`+nodeSVG(48,y,o,86,false);badges+=badge(103,y,"#0b1f3a",n);legend.push([n,"in",o,es])})}
+ if(outs.length){const bx=246;body+=`<path d="M226,${cy} H${bx}" stroke="${col}" stroke-width="2"/><path d="M${bx},${Math.min(cy,...yOut)} V${Math.max(cy,...yOut)}" stroke="${col}" stroke-width="2" fill="none"/>`;
+  outs.forEach(([o,es],i)=>{const y=yOut[i];n++;body+=`<path d="M${bx},${y} H268" stroke="${col}" stroke-width="2" marker-end="url(#mo)"/>`+nodeSVG(312,y,o,86,false);badges+=badge(256,y,col,n);legend.push([n,"out",o,es])})}
+ const head=`<text x="48" y="11" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="9" font-weight="700" fill="#8a97ad">${ins.length?"بيتحضر من":""}</text><text x="312" y="11" text-anchor="middle" font-family="IBM Plex Sans Arabic" font-size="9" font-weight="700" fill="#8a97ad">${outs.length?"يتحول لـ":""}</text>`;
+ const svg=`<svg viewBox="0 -4 360 ${H+8}" style="direction:ltr" role="img" aria-label="خريطة ${NODES[sel].ar}"><defs><marker id="mi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#0b1f3a"/></marker><marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${col}"/></marker></defs>${head}${body}${nodeSVG(180,cy,sel,88,true)}${badges}</svg>`;
+ const row=([num,dir,o,es])=>`<div class="mrow"><span class="mnum" style="background:${dir=="out"?col:"#0b1f3a"}">${num}</span><div style="flex:1"><div class="mt1">${dir=="out"?`${MN[sel][0]} ← `:""}<button class="chip" style="--nc:${NODES[o].c}" data-mn="${o}"><i></i>${MN[o][0]}</button>${dir=="in"?` ← ${MN[sel][0]}`:""}</div>${es.map(e=>`<div class="mrg"><span class="en">${RG[e[2]]}</span><span class="nt">${e[4]} ${lecTags(e[5])}</span></div>`).join("")}</div></div>`;
+ return `<p class="lead">اختار أي مركب، وهتظهرلك خريطته: على الشمال المركبات اللي بيتحضر منها، وعلى اليمين اللي بيتحول ليها. كل سهم عليه رقم، وتحت الخريطة الكاشف والشرط ورقم المحاضرة لكل رقم. ولو دوست على أي مركب في الخريطة، بتنتقل لخريطته.</p>
+ <div class="fam">${FAM.map(([t,ks])=>`<div class="famr"><span class="famt">${t}</span><div class="chips">${ks.map(k=>`<button class="chip ${k==sel?"on":""}" style="--nc:${NODES[k].c}" data-mn="${k}"><i></i>${MN[k][0]}</button>`).join("")}</div></div>`).join("")}</div>
+ <div class="map2" id="mapbox"><div class="mhd" style="--nc:${col}"><b class="en">${MN[sel][0]}</b><span>${NODES[sel].ar}</span><span class="f en">${NODES[sel].f}</span></div>${svg}</div>
+ ${legend.length?`<div class="node" style="--nc:${col}">${legend.filter(r=>r[1]=="in").length?`<div class="h2" style="margin-top:0">بيتحضر من</div>${legend.filter(r=>r[1]=="in").map(row).join("")}`:""}${legend.filter(r=>r[1]=="out").length?`<div class="h2">يتحول لـ</div>${legend.filter(r=>r[1]=="out").map(row).join("")}`:""}</div>`:""}`}
 /* ---------- route (classes) ---------- */
 const NK=Object.keys(NODES);const edgesFrom=k=>ED.filter(e=>e[0]==k);
 function paths(a,b,max=4){const out=[];const walk=(n,p,seen)=>{if(p.length>max)return;if(n==b&&p.length){out.push(p.slice());return}edgesFrom(n).forEach(e=>{if(seen.has(e[1]))return;seen.add(e[1]);p.push(e);walk(e[1],p,seen);p.pop();seen.delete(e[1])})};walk(a,[],new Set([a]));
@@ -53,9 +78,10 @@ function cardsView(){const d=deck();const known=RCARDS.filter((c,i)=>ST.rc[i]===
  <div class="fbk"><b class="en">${c[0]}</b><p>${c[1]}</p><div class="ex en">${c[2]}</div><div>${lecTags(c[3])}</div></div></button>
  ${FC.flip?`<div class="self"><button style="background:var(--ok)" data-know="1">عرفته</button><button style="background:var(--bad)" data-know="0">لسه</button></div>`:""}
  <label class="tg"><input type="checkbox" data-only ${FC.only?"checked":""}> اعرض الكروت اللي لسه معرفتهاش بس</label>`}
-function render(keep){const y=scrollY;const el=$("#lab");el.innerHTML=MODE=="conv"?(OPEN==null?convList():convSolve()):MODE=="route"?routeView():cardsView();if(keep)scrollTo(0,y)}
+function render(keep){const y=scrollY;const el=$("#lab");el.innerHTML=MODE=="conv"?(OPEN==null?convList():convSolve()):MODE=="route"?routeView():MODE=="map"?mapView2():cardsView();if(keep)scrollTo(0,y)}
 document.addEventListener("change",e=>{if(e.target.id=="rf"){RT.from=e.target.value;render(true)}if(e.target.id=="rt"){RT.to=e.target.value;render(true)}if(e.target.dataset.only!=null){FC.only=e.target.checked;FC.i=0;FC.flip=false;render()}});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-pk],[data-pv],[data-cf],[data-open],[data-close],[data-rgx],[data-again1],[data-nextc],[data-swap],[data-flip],[data-know],[data-reset]");if(!b)return;const d=b.dataset;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mn],[data-pk],[data-pv],[data-cf],[data-open],[data-close],[data-rgx],[data-again1],[data-nextc],[data-swap],[data-flip],[data-know],[data-reset]");if(!b)return;const d=b.dataset;
+ if(d.mn){MSEL=d.mn;render(true);const m=$("#mapbox");if(m)m.scrollIntoView({behavior:"smooth",block:"start"});return}
  if(d.pk){PICK=PICK==d.pk?null:d.pk;render(true);return}
  if(d.pv){if(PICK=="rf")RT.from=d.pv;else RT.to=d.pv;PICK=null;render(true);return}
  if(d.cf){CF=d.cf;try{localStorage.setItem("org-conv-filter",CF)}catch(x){}render();return}
