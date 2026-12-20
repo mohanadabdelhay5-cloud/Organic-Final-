@@ -288,3 +288,10 @@ select,option{color:#0f1b2d;background:#fff}
 .mhd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding:6px 8px 4px;border-bottom:1px solid #eef1f6;margin-bottom:4px}
 .mhd b{color:var(--nc);font-size:1rem}.mhd span{font-size:.8rem;color:var(--mut)}.mhd .f{margin-inline-start:auto;font-family:"IBM Plex Mono",monospace;color:var(--nc)}
 .mt1 .chip{direction:ltr}
+
+.fam{padding:6px 10px}
+.famr{display:flex;align-items:flex-start;gap:8px;padding:5px 0}
+.famt{flex:none;width:62px;font-size:.66rem;line-height:1.35;margin:4px 0 0}
+.famr .chips{gap:4px}
+.famr .chip{font-size:.72rem;padding:3px 8px;border-radius:9px}
+.mhd{padding:4px 6px 2px}.mhd b{font-size:.95rem}
