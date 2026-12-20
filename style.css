@@ -259,13 +259,14 @@ p.cs .blank.on{background:var(--oks)}
 select,option{color:#0f1b2d;background:#fff}
 
 /* verse card */
-.vs-card{margin:4px 0 14px;border-radius:20px;background:linear-gradient(135deg,#1f5aa6,#173f78);box-shadow:var(--sh)}
+.vs-card{margin:4px 0 14px;border-radius:20px;background:#fff;border:1px solid var(--ln);box-shadow:var(--sh);position:relative;overflow:hidden}
+.vs-card::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:64px;height:3px;border-radius:0 0 3px 3px;background:var(--navy)}
 .vs-pat{display:none}
-.vs-in{padding:14px 16px 16px;text-align:center;color:#fff}
+.vs-in{padding:16px 16px 16px;text-align:center}
 .vs-top{display:flex;align-items:center;justify-content:center;gap:10px}
-.vs-top .vln{flex:1;max-width:56px;height:1px;background:#ffffff40}
+.vs-top .vln{flex:1;max-width:56px;height:1px;background:var(--ln)}
 .vs-top .orn{display:none}
-.vs-top .sal{font-family:"Amiri Quran","Amiri",serif;font-size:1rem;color:#dbe6f7;white-space:nowrap;line-height:1.8}
-.vs-q{font-family:"Amiri Quran","Amiri",serif;font-size:1.7rem;line-height:1.9;color:#fff;margin:6px 0 10px;padding:0}
-.vs-q .br{color:#bcd2f2;font-size:1.3rem;margin:0 6px}
-.vs-ref{font-size:.72rem;color:#c9dbf5;line-height:1.4}
+.vs-top .sal{font-family:"Amiri Quran","Amiri",serif;font-size:1rem;color:var(--mut);white-space:nowrap;line-height:1.8}
+.vs-q{font-family:"Amiri Quran","Amiri",serif;font-size:1.7rem;line-height:1.9;color:var(--navy);margin:6px 0 10px}
+.vs-q .br{color:#8a99b3;font-size:1.3rem;margin:0 6px}
+.vs-ref{font-size:.72rem;color:var(--mut);line-height:1.4}
