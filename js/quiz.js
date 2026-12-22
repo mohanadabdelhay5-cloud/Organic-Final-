@@ -18,7 +18,7 @@ function setup(){let list,title,sub,back="questions.html";
  else if(mode=="radar"){list=shuffle(Object.keys(ST.wrong).map(k=>QBYID[k]).filter(Boolean));title="أسئلة غلطت فيها";sub="بتتشال من هنا لما تحلها صح";back="index.html"}
  else if(mode=="mock"){const mc=shuffle(ALLQ.filter(q=>q.t=="mcq"));const per={};const pick=[];for(const q of mc){per[q.l]=per[q.l]||0;if(per[q.l]<3&&pick.length<25){pick.push(q);per[q.l]++}}
   list=shuffle([...pick,...shuffle(PRED).slice(0,5)]);title="امتحان تجريبي";sub="30 سؤال من المنهج كله";back="index.html"}
- $("#qTitle").textContent=title;$("#qSub").textContent=sub;$(".hd .bk").setAttribute("href",back);
+ $("#qTitle").textContent=title;$("#qSub").innerHTML=sub;$(".hd .bk").setAttribute("href",back);
  QZ={list,i:0,ok:0,st:{},back,mode};render()}
 const srcTag=q=>q.t=="pred"?`<span class="src j">${ic("flask")} توقّع الناتج · محاضرة ${q.l}</span>`:q.src=="د"?`<span class="src d">${ic("user")} من أسئلة الدكتور · محاضرة ${q.l}</span>`:`<span class="src j">${ic("layers")} سؤال تدريب إضافي · محاضرة ${q.l}</span>`;
 function selfBtns(){return `<p class="ar mt">قارن إجابتك بالنموذج: كنت عارفها؟</p><div class="self"><button style="background:var(--ok)" data-self="1">عرفتها</button><button style="background:var(--bad)" data-self="0">لأ، محتاج أراجعها</button></div>`}
